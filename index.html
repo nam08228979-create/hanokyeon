@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한옥연 스튜디오</title>
+<meta name="description" content="단독 한옥 독채 스튜디오 한옥연. 하남 석천재 한옥체험관에서 진행하는 프리미엄 한옥 돌·백일 촬영. 맞춤 한복 대여와 전통 돌상, 80분 촬영.">
+<meta name="theme-color" content="#F2EDE6">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:title" content="한옥연 · 단독 한옥 독채 스튜디오">
+<meta property="og:description" content="단독 한옥 독채 스튜디오 한옥연. 하남 석천재 한옥체험관에서 진행하는 프리미엄 한옥 돌·백일 촬영. 맞춤 한복 대여, 전통 돌상, 촬영 80분.">
+<meta property="og:image" content="sample-01.jpg">
+<meta property="og:type" content="website">
+<!--
+  ◆ 이미지 교체 안내
+    같은 폴더의 sample-01.jpg ~ sample-08.jpg 파일을 새 사진으로 덮어쓰기만 하면 됩니다.
+    · 파일명·경로 그대로 유지 (index.html 수정 불필요)
+    · 사진 순서 = 화보 순서: sample-01 처마와 창살 / sample-02 마당 툇마루 / sample-03 봄 햇살 / sample-04 기와 대문 / sample-05 돌길 산책 / sample-06 대문 안뜰 / sample-07 첫 걸음마 / sample-08 고운 첫돌
+    · 로고를 바꿀 때는 logo.png(심볼) · logo-full.png(로고 전체)
+-->
+<style>
+/* ---------- tokens ---------- */
+:root{
+  color-scheme:light;
+  --paper:#F2EDE6; --paper-2:#FAF8F5; --paper-3:#E7E0D6;
+  --ink:#1E1B18; --ink-2:#4A443C; --ink-3:#746C62;
+  --brass:#7C6A58; --brass-2:#635343; --brown:#665647;
+  --seal:#8E4437;
+  --line:rgba(30,27,24,.13); --line-2:rgba(30,27,24,.08);
+  --shadow:0 20px 50px -26px rgba(30,27,24,.26);
+  --maxw:1160px;
+  --serif:"Hahmlet", "Pretendard", Georgia, serif;
+  --sans:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.75;
+  letter-spacing:-.01em; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+::selection{background:var(--brass); color:#fff}
+
+/* hanji grain overlay */
+.grain{
+  position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+/* ---------- type ---------- */
+.display{font-family:var(--serif); font-weight:600; letter-spacing:-.015em; line-height:1.35}
+.eyebrow{
+  font-size:11px; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--brass-2); font-weight:600; margin:0 0 14px;
+}
+.eyebrow .dot{display:inline-block; width:4px; height:4px; border-radius:50%; background:var(--brass); vertical-align:middle; margin:0 10px 3px 0}
+h2.display{font-size:clamp(26px,4.2vw,40px); margin:0}
+.lead{color:var(--ink-2); font-size:clamp(15px,1.6vw,17.5px); line-height:1.85; margin:18px 0 0}
+.wrap{width:100%; max-width:var(--maxw); margin:0 auto; padding:0 22px}
+section{position:relative}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:52px; padding:0 28px; border-radius:0;
+  font-size:13.5px; font-weight:600; letter-spacing:.1em;
+  transition:transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-solid{background:var(--ink); color:var(--paper)}
+.btn-solid:hover{background:var(--brass-2); color:#fff}
+.btn-line{border:1px solid var(--line); color:var(--ink)}
+.btn-line:hover{border-color:var(--brass); color:var(--brass-2)}
+.btn-ghost-on-dark{
+  border:1px solid rgba(255,255,255,.42); color:#fff; backdrop-filter:blur(2px);
+}
+.btn-ghost-on-dark:hover{background:rgba(255,255,255,.12); border-color:#fff}
+.btn .arw{font-size:13px; opacity:.7; transition:transform .3s ease}
+.btn:hover .arw{transform:translateX(3px)}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:fixed; inset:0 0 auto 0; z-index:40;
+  transition:background .35s ease, box-shadow .35s ease, border-color .35s ease;
+  border-bottom:1px solid transparent;
+}
+.topbar-inner{
+  max-width:var(--maxw); margin:0 auto; padding:0 22px;
+  height:70px; display:flex; align-items:center; gap:18px;
+}
+.topbar.is-solid{
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:saturate(1.2) blur(14px);
+  -webkit-backdrop-filter:saturate(1.2) blur(14px);
+  border-bottom-color:var(--line-2);
+}
+.brand{display:flex; align-items:center; gap:11px; margin-right:auto}
+.brand-mark{height:30px; width:auto; transition:height .3s ease}
+.topbar.is-solid .brand-mark{height:26px}
+.brand-name{display:flex; flex-direction:column; line-height:1.05}
+.brand-name b{font-family:var(--serif); font-weight:600; font-size:16px; letter-spacing:.08em; color:var(--ink)}
+.brand-sub{font-size:8.5px; letter-spacing:.3em; color:var(--ink-3); margin-top:3px}
+/* on hero the topbar is white over the photo — the mark sits on a small paper plaque so it stays legible */
+.topbar:not(.is-solid) .brand-name b{color:#fff; text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.topbar:not(.is-solid) .brand-sub{color:rgba(255,255,255,.72)}
+.topbar:not(.is-solid) .brand-mark{
+  height:38px; padding:4px 7px; border-radius:2px;
+  background:rgba(242,237,230,.94); box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.topbar:not(.is-solid) .nav a{color:rgba(255,255,255,.82)}
+.topbar:not(.is-solid) .nav a:hover{color:#fff}
+.topbar:not(.is-solid) .nav a::after{background:#fff}
+.topbar:not(.is-solid) .nav-cta{border-color:rgba(255,255,255,.45); color:#fff}
+.topbar:not(.is-solid) .menu-btn span{background:#fff}
+.nav{display:flex; align-items:center; gap:26px}
+.nav a{
+  position:relative; font-size:13.5px; letter-spacing:.02em; color:var(--ink-2);
+  padding:6px 0; transition:color .2s ease;
+}
+.nav a::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:var(--ink); transform:scaleX(0); transform-origin:left;
+  transition:transform .3s ease;
+}
+.nav a:hover::after, .nav a.is-active::after{transform:scaleX(1)}
+.nav a.is-active{color:var(--ink)}
+.nav-cta{min-height:40px; padding:0 18px; font-size:12px; letter-spacing:.1em; border-radius:0}
+.menu-btn{display:none; width:44px; height:44px; position:relative}
+.menu-btn span{
+  position:absolute; left:11px; right:11px; height:1.5px; background:var(--ink);
+  transition:transform .3s ease, opacity .3s ease;
+}
+.menu-btn span:nth-child(1){top:17px} .menu-btn span:nth-child(2){top:24px; left:20px} .menu-btn span:nth-child(3){top:31px}
+body.menu-open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .menu-btn span:nth-child(2){opacity:0}
+body.menu-open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+body.menu-open{overflow:hidden}
+body.menu-open .topbar{background:var(--paper); border-bottom-color:var(--line-2)}
+body.menu-open .topbar .brand-name b,
+body.menu-open .topbar:not(.is-solid) .brand-name b{color:var(--ink); text-shadow:none}
+body.menu-open .topbar:not(.is-solid) .brand-sub{color:var(--ink-3)}
+body.menu-open .topbar:not(.is-solid) .brand-mark{background:transparent; box-shadow:none; padding:0; height:30px}
+body.menu-open .topbar .menu-btn span{background:var(--ink)}
+
+/* mobile menu sheet */
+.menu-sheet{
+  position:fixed; inset:0; z-index:35; background:var(--paper);
+  padding:calc(70px + env(safe-area-inset-top)) 26px calc(30px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column;
+  opacity:0; visibility:hidden; transform:translateY(-8px);
+  transition:opacity .3s ease, visibility .3s, transform .3s ease;
+}
+body.menu-open .menu-sheet{opacity:1; visibility:visible; transform:none}
+.menu-sheet a.m-link{
+  display:flex; align-items:baseline; gap:14px;
+  padding:18px 2px; border-bottom:1px solid var(--line-2);
+  font-family:var(--serif); font-size:22px; color:var(--ink);
+}
+.menu-sheet a.m-link i{font-style:normal; font-family:var(--sans); font-size:10.5px; letter-spacing:.2em; color:var(--brass-2)}
+.menu-sheet .m-foot{margin-top:auto; color:var(--ink-3); font-size:12.5px; line-height:1.9}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; min-height:100vh; min-height:100svh; display:flex; align-items:flex-end;
+  padding-bottom:88px; overflow:hidden; isolation:isolate;
+}
+.hero-media{position:absolute; inset:0; z-index:-2}
+.hero-media img{width:100%; height:100%; object-fit:cover; object-position:50% 52%; transform:scale(1.03)}
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(to bottom, rgba(14,10,7,.62) 0%, rgba(14,10,7,.26) 13%, rgba(14,10,7,0) 30%),
+    linear-gradient(104deg, rgba(16,11,8,.92) 0%, rgba(16,11,8,.72) 34%, rgba(16,11,8,.22) 66%, rgba(16,11,8,.08) 100%),
+    linear-gradient(to top, rgba(16,11,8,.88) 0%, rgba(16,11,8,.35) 30%, transparent 62%);
+}
+.hero-inner{width:100%; max-width:var(--maxw); margin:0 auto; padding:0 22px; color:#fff}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:11px; margin-bottom:24px;
+  padding:9px 18px 9px 14px; border:1px solid rgba(255,255,255,.26);
+  border-radius:0; font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  background:rgba(18,14,10,.24); backdrop-filter:blur(6px);
+}
+.hero-badge .seal-dot{width:4px; height:4px; border-radius:0; background:#E3DACB}
+.hero h1{
+  font-family:var(--serif); font-weight:600; margin:0; color:#fff;
+  font-size:clamp(30px,6vw,64px); line-height:1.32; letter-spacing:-.02em;
+  text-shadow:0 2px 30px rgba(0,0,0,.35);
+}
+.hero h1 em{font-style:normal; color:#E9E2D4}
+.hero-brandline{
+  margin:16px 0 0; font-family:var(--serif); font-size:clamp(12px,1.5vw,14.5px);
+  letter-spacing:.24em; color:rgba(255,255,255,.86);
+}
+.hero-brandline b{color:#E9E2D4; font-weight:500}
+.hero-sub{
+  margin:20px 0 0; max-width:620px; color:rgba(255,255,255,.86);
+  font-size:clamp(13.5px,1.7vw,16px); line-height:1.9;
+}
+.hero-acts{display:flex; gap:12px; margin-top:32px; flex-wrap:wrap}
+.hero-meta{
+  display:flex; gap:22px; flex-wrap:wrap; margin-top:38px; padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.18);
+  font-size:11.5px; letter-spacing:.16em; color:rgba(255,255,255,.72);
+}
+.hero-meta b{display:block; font-family:var(--serif); font-size:15px; letter-spacing:.02em; color:#fff; font-weight:500; margin-top:5px}
+.scroll-cue{
+  position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
+  z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,.65); font-size:9.5px; letter-spacing:.3em;
+}
+.hero-side{
+  display:none; position:absolute; right:34px; bottom:132px; z-index:2;
+  writing-mode:vertical-rl; color:rgba(255,255,255,.6);
+  font-family:var(--serif); font-size:12.5px; letter-spacing:.44em;
+}
+.hero-side::before{
+  content:""; position:absolute; left:50%; bottom:100%; width:1px; height:70px;
+  background:linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.55)); margin-bottom:16px;
+}
+@media (min-width:900px){ .hero-side{display:block} }
+.scroll-cue i{display:block; width:1px; height:34px; background:linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.8)); animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.35; transform:scaleY(.6)}50%{opacity:1; transform:scaleY(1)}}
+
+/* ---------- section furniture ---------- */
+.sec{padding:clamp(64px,9vw,116px) 0}
+.sec-tight{padding:clamp(48px,6vw,76px) 0}
+.sec-head{display:flex; align-items:flex-start; gap:20px; margin-bottom:clamp(34px,5vw,56px)}
+.sec-num{
+  font-family:var(--serif); font-size:13px; color:var(--brass-2); letter-spacing:.1em;
+  padding-top:6px; flex:none; border-top:1px solid var(--brass); width:34px;
+}
+.sec-head .grow{flex:1}
+.sec-head .seal{
+  flex:none; width:52px; height:52px; border:1.5px solid var(--seal); color:var(--seal);
+  display:grid; place-items:center; font-family:var(--serif); font-size:22px;
+  transform:rotate(-4deg); opacity:.85; border-radius:2px;
+}
+.lattice{
+  height:56px; margin:0 auto; max-width:var(--maxw);
+  background-image:
+    linear-gradient(90deg, var(--line-2) 1px, transparent 1px),
+    linear-gradient(var(--line-2) 1px, transparent 1px);
+  background-size:18px 18px;
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image:linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  opacity:.9;
+}
+.rule{height:1px; background:var(--line); border:0; margin:0}
+
+/* ---------- story ---------- */
+.story-top{display:grid; gap:clamp(26px,4vw,56px); grid-template-columns:1fr}
+.story-quote{
+  font-family:var(--serif); font-size:clamp(19px,2.6vw,25px); line-height:1.75;
+  color:var(--ink); margin:0; letter-spacing:-.01em;
+}
+.story-quote span{color:var(--brass-2)}
+.feats{display:grid; gap:1px; margin-top:clamp(38px,5vw,62px); background:var(--line); border:1px solid var(--line)}
+.feat{background:var(--paper); padding:clamp(26px,3.4vw,38px) clamp(22px,2.6vw,32px); position:relative}
+.feat-no{font-family:var(--serif); font-size:11px; letter-spacing:.2em; color:var(--brass-2)}
+.feat h3{font-family:var(--serif); font-size:clamp(18px,2.1vw,21px); margin:12px 0 12px; font-weight:600; line-height:1.5}
+.feat p{margin:0; color:var(--ink-2); font-size:14px; line-height:1.85}
+.feat:before{
+  content:""; position:absolute; left:0; top:0; width:0; height:2px; background:var(--brass);
+  transition:width .5s ease;
+}
+.feat:hover:before{width:100%}
+
+/* ---------- gallery ---------- */
+.gal{display:grid; gap:16px; grid-template-columns:repeat(4,1fr); align-items:start}
+.gal figure{margin:0; position:relative; overflow:hidden; background:var(--paper-2); cursor:zoom-in}
+.gal figure:nth-child(even){margin-top:28px}
+.gal img{width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; transition:transform 1.1s cubic-bezier(.2,.7,.2,1), filter .5s}
+.gal figure:hover img{transform:scale(1.045)}
+.gal figcaption{
+  position:absolute; left:0; right:0; bottom:0; padding:44px 18px 16px;
+  color:#fff; font-family:var(--serif); font-size:13.5px; letter-spacing:.02em;
+  background:linear-gradient(to top, rgba(12,9,6,.76), transparent);
+  display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+}
+.gal figcaption span{font-size:9.5px; letter-spacing:.2em; color:rgba(255,255,255,.7); font-family:var(--sans)}
+.gal-note{margin:22px 0 0; font-size:11.5px; color:var(--ink-3); letter-spacing:.01em}
+
+/* lightbox */
+.lb{position:fixed; inset:0; z-index:60; background:rgba(12,9,7,.94); display:flex; align-items:center; justify-content:center; padding:max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom))}
+.lb[hidden]{display:none}
+.lb img{max-width:min(94vw,860px); max-height:82vh; max-height:82svh; object-fit:contain; box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-cap{position:absolute; left:0; right:0; bottom:calc(24px + env(safe-area-inset-bottom)); text-align:center; color:rgba(255,255,255,.8); font-family:var(--serif); font-size:13px}
+.lb-btn{position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; display:grid; place-items:center; color:#fff; font-size:22px; border:1px solid rgba(255,255,255,.25); border-radius:0; background:rgba(0,0,0,.2)}
+.lb-btn:hover{background:rgba(255,255,255,.14)}
+.lb-prev{left:12px} .lb-next{right:12px}
+.lb-close{top:calc(14px + env(safe-area-inset-top)); right:14px; transform:none; width:44px; height:44px; font-size:20px}
+
+/* ---------- pricing ---------- */
+.price-grid{display:grid; gap:16px; grid-template-columns:1fr}
+.card{
+  position:relative; background:var(--paper-2); border:1px solid var(--line-2);
+  padding:clamp(24px,3vw,34px); display:flex; flex-direction:column;
+  transition:box-shadow .4s ease, border-color .4s ease, transform .4s ease;
+}
+.card:hover{box-shadow:var(--shadow); border-color:var(--line); transform:translateY(-2px)}
+.card--hero{background:var(--paper); border:1px solid var(--brass); box-shadow:var(--shadow)}
+.card-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px}
+.card-no{font-family:var(--serif); font-size:11.5px; letter-spacing:.22em; color:var(--brass-2)}
+.tag{
+  font-size:9.5px; letter-spacing:.18em; padding:5px 10px; border-radius:0;
+  background:transparent; border:1px solid var(--line); color:var(--brass-2); font-weight:600;
+}
+.tag--outline{background:transparent; border:1px solid var(--line); color:var(--brass-2)}
+.card h3{font-family:var(--serif); font-size:clamp(20px,2.4vw,23px); margin:0 0 6px; font-weight:600; line-height:1.45}
+.card .sub{font-size:12.5px; color:var(--ink-3); margin:0 0 22px; line-height:1.7}
+.price{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+.price .now{font-family:var(--serif); font-size:clamp(27px,4vw,33px); font-weight:600; letter-spacing:-.01em; color:var(--ink)}
+.price .now small{font-size:.5em; font-weight:500; margin-left:3px}
+.price .was{font-size:12.5px; color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:1px}
+.price .off{font-size:10.5px; letter-spacing:.1em; color:var(--brass-2); font-weight:700}
+.weekend{font-size:12px; color:var(--ink-2); margin:2px 0 18px}
+.specs{list-style:none; margin:0; padding:18px 0 0; border-top:1px solid var(--line-2); display:grid; gap:9px}
+.specs li{position:relative; padding-left:15px; font-size:13.3px; line-height:1.65; color:var(--ink-2)}
+.specs li:before{content:""; position:absolute; left:0; top:.62em; width:5px; height:5px; border:1px solid var(--brass); transform:rotate(45deg)}
+.specs li b{color:var(--ink); font-weight:600}
+.card-foot{margin-top:auto; padding-top:20px}
+
+/* comparison table */
+.cmp-wrap{margin-top:clamp(40px,5vw,64px)}
+.cmp-title{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:14px; flex-wrap:wrap}
+.cmp-title h3{font-family:var(--serif); font-size:clamp(19px,2.3vw,22px); margin:0; font-weight:600}
+.cmp-title p{margin:0; font-size:11.5px; color:var(--ink-3)}
+.cmp-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line-2); background:var(--paper-2)}
+table.cmp{border-collapse:collapse; width:100%; min-width:520px; font-size:12.8px}
+table.cmp th, table.cmp td{padding:13px 14px; text-align:center; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.cmp thead th{font-family:var(--serif); font-weight:600; font-size:13px; color:var(--ink); background:var(--paper-3); border-bottom:1px solid var(--line)}
+table.cmp thead th small{display:block; font-family:var(--sans); font-size:10px; letter-spacing:.1em; color:var(--ink-3); font-weight:500; margin-top:3px}
+table.cmp tbody th{text-align:left; font-weight:500; color:var(--ink-2); font-family:var(--sans); font-size:12.3px}
+table.cmp td.y{color:var(--brass-2); font-weight:700}
+table.cmp td.n{color:var(--ink-3)}
+table.cmp tr:last-child td, table.cmp tr:last-child th{border-bottom:0}
+table.cmp td.pr{font-family:var(--serif); font-weight:600; color:var(--ink)}
+
+/* catering */
+.cater{
+  margin-top:18px; display:grid; gap:1px; background:var(--line-2);
+  border:1px solid var(--line-2); grid-template-columns:1fr;
+}
+.cater > div{background:var(--paper); padding:22px 24px}
+.cater h4{margin:0 0 8px; font-family:var(--serif); font-size:15px; font-weight:600}
+.cater p{margin:0; font-size:12.8px; color:var(--ink-2); line-height:1.8}
+.cater .amount{font-family:var(--serif); font-size:19px; color:var(--ink); letter-spacing:-.01em}
+.cater .amount small{font-family:var(--sans); font-size:11px; color:var(--ink-3); letter-spacing:0; margin-left:4px}
+
+/* ---------- guide (timeline + baby care) ---------- */
+.guide-grid{display:grid; gap:clamp(30px,4vw,52px); grid-template-columns:1fr}
+.tl{position:relative; margin:0; padding:0; list-style:none}
+.tl:before{content:""; position:absolute; left:15px; top:8px; bottom:8px; width:1px; background:var(--line)}
+.tl li{position:relative; padding:0 0 30px 46px}
+.tl li:last-child{padding-bottom:0}
+.tl .num{
+  position:absolute; left:0; top:1px; width:31px; height:31px; border-radius:0;
+  border:1px solid var(--brass); background:var(--paper);
+  display:grid; place-items:center; font-family:var(--serif); font-size:11px; color:var(--brass-2);
+}
+.tl li:first-child .num{background:var(--brass); color:var(--paper); border-color:var(--brass)}
+.tl h4{font-family:var(--serif); font-size:17px; margin:0 0 6px; font-weight:600}
+.tl p{margin:0; font-size:13.3px; color:var(--ink-2); line-height:1.8}
+.tl .when{font-size:10.5px; letter-spacing:.14em; color:var(--brass-2); display:block; margin-bottom:4px}
+.care{display:grid; gap:1px; background:var(--line-2); border:1px solid var(--line-2); align-content:start}
+.care-item{background:var(--paper); padding:24px 26px}
+.care-item h4{margin:0 0 7px; font-family:var(--serif); font-size:15.5px; font-weight:600; display:flex; gap:9px; align-items:baseline}
+.care-item h4 i{font-style:normal; font-size:10px; letter-spacing:.16em; color:var(--brass-2); font-family:var(--sans)}
+.care-item p{margin:0; font-size:12.9px; color:var(--ink-2); line-height:1.85}
+.prep{margin-top:clamp(36px,4.5vw,56px); border-top:1px solid var(--line); padding-top:26px}
+.prep-t{font-family:var(--serif); font-size:15.5px; margin:0 0 18px; color:var(--ink)}
+.prep ul{list-style:none; margin:0; padding:0; display:grid; gap:16px 22px; grid-template-columns:1fr 1fr}
+.prep li{font-size:12.8px; color:var(--ink-3); line-height:1.7; padding-left:16px; position:relative}
+.prep li:before{content:""; position:absolute; left:0; top:.58em; width:5px; height:5px; border:1px solid var(--brass); transform:rotate(45deg)}
+.prep li b{display:block; color:var(--ink); font-size:13.3px; font-weight:600; margin-bottom:3px}
+@media (min-width:900px){ .prep ul{grid-template-columns:repeat(4,1fr)} }
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none; cursor:pointer; display:flex; align-items:flex-start; gap:16px;
+  padding:24px 6px; font-size:15.5px; font-weight:600; line-height:1.6;
+  transition:color .2s ease;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--brass-2)}
+.faq summary .q{font-family:var(--serif); color:var(--brass-2); font-size:13px; flex:none; padding-top:3px; letter-spacing:.05em}
+.faq summary .ico{flex:none; margin-left:auto; width:20px; height:20px; position:relative; margin-top:4px}
+.faq summary .ico:before, .faq summary .ico:after{
+  content:""; position:absolute; background:var(--ink-3); transition:transform .3s ease, background .3s ease;
+}
+.faq summary .ico:before{left:0; right:0; top:9.5px; height:1px}
+.faq summary .ico:after{top:0; bottom:0; left:9.5px; width:1px}
+.faq details[open] summary .ico:after{transform:rotate(90deg); background:var(--brass)}
+.faq details[open] summary{color:var(--ink)}
+.faq .a{padding:0 6px 26px 38px; font-size:13.6px; color:var(--ink-2); line-height:1.9}
+.faq .a p{margin:0 0 8px}
+.faq .a p:last-child{margin:0}
+.faq .a em{font-style:normal; color:var(--ink); font-weight:600}
+
+/* ---------- contact ---------- */
+.contact{background:var(--paper-2); border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2)}
+.contact-grid{display:grid; gap:clamp(34px,4vw,56px); grid-template-columns:1fr}
+.info dl{margin:0; display:grid; gap:20px}
+.info dt{font-size:10.5px; letter-spacing:.2em; color:var(--brass-2); margin-bottom:5px; text-transform:uppercase}
+.info dd{margin:0; font-size:14.5px; color:var(--ink); line-height:1.75}
+.info dd small{display:block; font-size:12px; color:var(--ink-3); margin-top:4px}
+.channels{display:grid; gap:10px; margin-top:26px}
+.ch{
+  display:flex; align-items:center; gap:13px; padding:15px 17px;
+  border:1px solid var(--line); background:var(--paper);
+  transition:border-color .25s ease, background .25s ease, transform .25s ease;
+}
+a.ch:hover{border-color:var(--brass); transform:translateX(2px)}
+.ch .ic{width:30px; height:30px; flex:none; display:grid; place-items:center; border:1px solid var(--line); border-radius:0; color:var(--brass-2)}
+.ch b{display:block; font-size:13.5px; font-weight:600}
+.ch span{display:block; font-size:11.5px; color:var(--ink-3); margin-top:2px}
+.ch .go{margin-left:auto; font-size:12px; color:var(--ink-3)}
+.ch.is-soon{opacity:.62}
+.ch.is-soon .go{font-size:10px; letter-spacing:.14em; border:1px solid var(--line); padding:3px 8px; border-radius:0}
+
+/* form */
+.form{background:var(--paper); border:1px solid var(--line); padding:clamp(24px,3vw,34px)}
+.form h3{font-family:var(--serif); font-size:19px; margin:0 0 6px; font-weight:600}
+.form .hint{font-size:12px; color:var(--ink-3); margin:0 0 22px; line-height:1.7}
+.fld{margin-bottom:15px}
+.fld label{display:block; font-size:11px; letter-spacing:.12em; color:var(--ink-3); margin-bottom:7px}
+.fld input, .fld select, .fld textarea{
+  width:100%; font-family:var(--sans); font-size:14px; color:var(--ink);
+  background:transparent; border:0; border-bottom:1px solid var(--line);
+  padding:10px 2px; border-radius:0; transition:border-color .2s ease;
+  -webkit-appearance:none; appearance:none;
+}
+.fld textarea{resize:vertical; min-height:78px; line-height:1.7}
+.fld input:focus, .fld select:focus, .fld textarea:focus{outline:none; border-bottom-color:var(--brass)}
+.fld input::placeholder, .fld textarea::placeholder{color:var(--ink-3); opacity:.65}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%); background-position:calc(100% - 10px) 18px, calc(100% - 5px) 18px; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:0 16px}
+.form .btn{width:100%; margin-top:10px}
+.form-note{font-size:11.5px; color:var(--ink-3); line-height:1.75; margin:14px 0 0}
+.result{border:1px dashed var(--brass); background:var(--paper-2); padding:18px; margin-top:16px}
+.result[hidden]{display:none}
+.result pre{
+  margin:0 0 12px; font-family:var(--sans); font-size:12.5px; line-height:1.85;
+  white-space:pre-wrap; word-break:break-word; color:var(--ink-2);
+}
+.result .row{display:flex; gap:8px; flex-wrap:wrap}
+.mini-btn{display:inline-flex; align-items:center; gap:6px; font-size:11px; letter-spacing:.1em; padding:10px 15px; border:1px solid var(--line); border-radius:0; background:var(--paper); transition:border-color .2s}
+.mini-btn:hover{border-color:var(--brass)}
+.mini-btn.done{border-color:var(--brass); color:var(--brass-2)}
+
+/* ---------- footer ---------- */
+.foot{padding:clamp(46px,6vw,70px) 0 calc(30px + env(safe-area-inset-bottom))}
+.foot-in{display:grid; gap:26px}
+.foot-brand img{height:132px; width:auto; opacity:.92}
+.foot-brand p{font-size:12.5px; color:var(--ink-3); line-height:1.85; margin:14px 0 0}
+.foot-links{display:flex; flex-wrap:wrap; gap:18px; font-size:12.5px; color:var(--ink-2)}
+.foot-links a:hover{color:var(--brass-2)}
+.foot-bottom{
+  margin-top:34px; padding-top:22px; border-top:1px solid var(--line-2);
+  display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  font-size:11px; color:var(--ink-3); letter-spacing:.02em; line-height:1.8;
+}
+
+/* floating cta (mobile) */
+.float-cta{
+  position:fixed; left:0; right:0; bottom:0; z-index:30; display:none;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:var(--paper);
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(12px); border-top:1px solid var(--line-2);
+}
+.float-cta .btn{width:100%; min-height:48px}
+
+/* reveal — only when JS is running, so the page is never blank without it */
+.rv{opacity:0; transform:translateY(18px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+html:not(.js) .rv{opacity:1; transform:none; transition:none}
+.rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+  .rv{opacity:1; transform:none}
+}
+
+/* ---------- wide layout ---------- */
+@media (min-width:640px){
+  .price-grid{grid-template-columns:1fr 1fr}
+  .card--wide{grid-column:span 2}
+  .cater{grid-template-columns:1fr 1fr}
+  .foot-in{grid-template-columns:1.4fr 1fr; align-items:start}
+}
+@media (min-width:900px){
+  .story-top{grid-template-columns:1.15fr .85fr; align-items:end}
+  .feats{grid-template-columns:repeat(3,1fr)}
+  .guide-grid{grid-template-columns:1fr 1fr; align-items:start}
+  .contact-grid{grid-template-columns:1fr 1fr; align-items:start}
+}
+@media (min-width:1080px){
+  .hero{min-height:88svh; max-height:940px}
+  .hero-media img{object-position:58% 60%}
+  .hero-inner{max-width:1000px}
+  .hero-sub{max-width:560px}
+  .price-grid{grid-template-columns:repeat(3,1fr)}
+  .card--wide{grid-column:span 1}
+}
+@media (max-width:899px){
+  .nav{display:none}
+  .nav-cta{display:none}
+  .menu-btn{display:block}
+  .float-cta{display:block}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .scroll-cue{display:none}
+}
+@media (max-width:639px){
+  .gal{grid-template-columns:repeat(2,1fr); gap:10px}
+  .gal figure:nth-child(even){margin-top:18px}
+  .gal img{aspect-ratio:3/4}
+  .sec-head .seal{width:44px; height:44px; font-size:18px}
+  .hero{padding-bottom:64px}
+  .hero-meta{gap:16px 20px; font-size:10.5px}
+  .hero-meta b{font-size:13.5px}
+  .two{grid-template-columns:1fr}
+  table.cmp{font-size:12px}
+  table.cmp th, table.cmp td{padding:11px 12px}
+}
+@media (max-width:400px){
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand" aria-label="한옥연 스튜디오 홈">
+      <img src="logo.png" alt="한옥연 스튜디오" class="brand-mark">
+      <span class="brand-name"><b>한옥연</b><span class="brand-sub">HANOK YEON STUDIO</span></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#story">한옥연</a>
+      <a href="#gallery">화보</a>
+      <a href="#pricing">상품·가격</a>
+      <a href="#guide">예약 안내</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a href="#contact" class="btn btn-line nav-cta">예약 문의</a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menuSheet">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-sheet" id="menuSheet" aria-hidden="true">
+  <a class="m-link" href="#story"><i>01</i>한옥연</a>
+  <a class="m-link" href="#gallery"><i>02</i>화보</a>
+  <a class="m-link" href="#pricing"><i>03</i>상품 · 가격</a>
+  <a class="m-link" href="#guide"><i>04</i>예약 안내</a>
+  <a class="m-link" href="#faq"><i>05</i>자주 묻는 질문</a>
+  <a class="m-link" href="#contact"><i>06</i>예약 문의</a>
+  <p class="m-foot">하남 석천재 한옥체험관<br>경기도 하남시 윗배알미길 138<br>@hanokyeon_studio</p>
+</div>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="sample-01.jpg" alt="한옥 처마와 창살문 앞에서 촬영한 돌한복 가족 화보" fetchpriority="high">
+    </div>
+    <div class="hero-inner">
+      <span class="hero-badge"><i class="seal-dot"></i>하남 석천재 · 프리미엄 한옥 돌·백일</span>
+      <h1 class="display">자연과 한옥의 품격,<br><em>아이의 첫 번째 인연</em></h1>
+      <p class="hero-brandline">단독 한옥 독채 스튜디오 <b>한옥연</b></p>
+      <p class="hero-sub">
+        처마 밑으로 스며드는 볕, 마당을 가로지르는 돌계단, 툇마루에 앉은 아이.
+        하남 석천재의 전통 한옥을 단독으로 쓰는 독채 스튜디오에서,
+        아이의 첫 돌을 가장 한국적인 장면으로 담습니다.
+      </p>
+      <div class="hero-acts">
+        <a href="#pricing" class="btn btn-solid">오픈이벤트 가격 보기 <span class="arw">→</span></a>
+        <a href="#gallery" class="btn btn-ghost-on-dark">한옥 화보 보기</a>
+      </div>
+      <div class="hero-meta">
+        <span>SPACE<b>하남 석천재 한옥체험관</b></span>
+        <span>SESSION<b>단독 촬영 80분</b></span>
+        <span>OPEN EVENT<b>정가 대비 50만 원</b></span>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+    <div class="hero-side" aria-hidden="true">한옥에서, 아이의 첫 돌</div>
+  </section>
+
+  <!-- ================= STORY ================= -->
+  <section class="sec" id="story">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">一</span>
+        <div class="grow">
+          <p class="eyebrow"><span class="dot"></span>Brand Story</p>
+          <h2 class="display">한옥연의 특별함</h2>
+        </div>
+        <span class="seal" aria-hidden="true">緣</span>
+      </div>
+
+      <div class="story-top">
+        <p class="story-quote rv">
+          아이의 첫 돌은 한 번뿐입니다.<br>
+          그 하루를 <span>제대로 된 공간</span>에서,<br>
+          서두르지 않고 담고 싶었습니다.
+        </p>
+        <p class="lead rv">
+          만삭과 50일, 백일을 찍어 온 촬영 노하우에 한옥이라는 무대를 더했습니다.
+          하남 석천재 한옥체험관을 단독 한옥 독채 스튜디오로 운영하며
+          한옥 돌·백일 촬영을 진행합니다.
+        </p>
+      </div>
+
+      <div class="feats rv">
+        <article class="feat">
+          <span class="feat-no">01</span>
+          <h3>촬영의 노하우<br>× 한옥이라는 무대</h3>
+          <p>아이를 오래 찍어 온 촬영 방식 그대로, 배경은 하남 석천재의 전통 한옥으로 옮겼습니다. 기와지붕과 마루, 창호의 빛이 그대로 배경이 됩니다.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-no">02</span>
+          <h3>단독으로 쓰는<br>독채 스튜디오</h3>
+          <p>촬영 시간에는 다른 팀이 함께하지 않습니다. 대문을 닫고, 아이의 속도에 맞춰 촬영을 진행합니다.</p>
+        </article>
+        <article class="feat">
+          <span class="feat-no">03</span>
+          <h3>상품별 맞춤<br>프리미엄 한복 대여</h3>
+          <p>촬영용 한복은 상품 구성에 맞춰 대여해 드리고, 전통 돌상을 세팅합니다. 한복은 촬영 전에 사이즈를 미리 확인합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="lattice" aria-hidden="true"></div>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="sec" id="gallery">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">二</span>
+        <div class="grow">
+          <p class="eyebrow"><span class="dot"></span>Hanok Gallery</p>
+          <h2 class="display">한옥 화보</h2>
+          <p class="lead">처마, 마당, 돌길, 대문. 사계절의 빛이 머무는 한옥연의 실제 화보입니다.</p>
+        </div>
+      </div>
+
+      <div class="gal" id="gallery-grid">
+        <figure class="rv" tabindex="0" role="button" aria-label="처마와 창살 화보 크게 보기" data-src="sample-01.jpg" data-cap="처마와 창살 · 한옥연">
+          <img src="sample-01.jpg" alt="한옥 처마와 창살문 앞 가족 돌한복 화보" loading="lazy">
+          <figcaption>처마와 창살<span>01 EAVES</span></figcaption>
+        </figure>
+        <figure class="rv" tabindex="0" role="button" aria-label="마당 툇마루 화보 크게 보기" data-src="sample-02.jpg" data-cap="마당 툇마루 · 한옥연">
+          <img src="sample-02.jpg" alt="한옥 마당 툇마루에 앉은 가족 화보" loading="lazy">
+          <figcaption>마당 툇마루<span>02 MARU</span></figcaption>
+        </figure>
+        <figure class="rv" tabindex="0" role="button" aria-label="봄 햇살 화보 크게 보기" data-src="sample-03.jpg" data-cap="봄 햇살 · 한옥연">
+          <img src="sample-03.jpg" alt="아기를 번쩍 들어 올린 따스한 한옥 마당 가족 화보" loading="lazy">
+          <figcaption>봄 햇살<span>03 LIGHT</span></figcaption>
+        </figure>
+        <figure class="rv" tabindex="0" role="button" aria-label="기와 대문 화보 크게 보기" data-src="sample-04.jpg" data-cap="기와 대문 · 한옥연">
+          <img src="sample-04.jpg" alt="한옥 기와 대문 정면 가족 돌한복 화보" loading="lazy">
+          <figcaption>기와 대문<span>04 GATE</span></figcaption>
+        </figure>
+        <figure class="rv" tabindex="0" role="button" aria-label="돌길 산책 화보 크게 보기" data-src="sample-05.jpg" data-cap="돌길 산책 · 한옥연">
+          <img src="sample-05.jpg" alt="처마 아래 돌길을 걷는 가족 화보" loading="lazy">
+          <figcaption>돌길 산책<span>05 PATH</span></figcaption>
+        </figure>
+        <figure class="rv" tabindex="0" role="button" aria-label="대문 안뜰 화보 크게 보기" data-src="sample-06.jpg" data-cap="대문 안뜰 · 한옥연">
+          <img src="sample-06.jpg" alt="나무 대문 사이로 담긴 가족 화보" loading="lazy">
+          <figcaption>대문 안뜰<span>06 COURTYARD</span></figcaption>
+        </figure>
+        <figure class="rv" tabindex="0" role="button" aria-label="첫 걸음마 화보 크게 보기" data-src="sample-07.jpg" data-cap="첫 걸음마 · 한옥연">
+          <img src="sample-07.jpg" alt="한옥 마당에서 걸음마하는 아이 화보" loading="lazy">
+          <figcaption>첫 걸음마<span>07 STEP</span></figcaption>
+        </figure>
+        <figure class="rv" tabindex="0" role="button" aria-label="아기 독사진 화보 크게 보기" data-src="sample-08.jpg" data-cap="고운 첫돌 · 한옥연">
+          <img src="sample-08.jpg" alt="한옥 대문 앞 아기 돌한복 독사진" loading="lazy">
+          <figcaption>고운 첫돌<span>08 PORTRAIT</span></figcaption>
+        </figure>
+      </div>
+      <p class="gal-note rv">한옥연 스튜디오 실제 촬영 · 보정 화보 (사진을 누르면 크게 보실 수 있습니다)</p>
+    </div>
+  </section>
+
+  <!-- ================= PRICING ================= -->
+  <section class="sec" id="pricing" style="background:var(--paper-2); border-top:1px solid var(--line-2); border-bottom:1px solid var(--line-2)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">三</span>
+        <div class="grow">
+          <p class="eyebrow"><span class="dot"></span>Package &amp; Open Event</p>
+          <h2 class="display">상품과 오픈이벤트</h2>
+          <p class="lead">모든 패키지는 단독 한옥 독채 스튜디오 한옥연에서 진행됩니다. 01~03 패키지 모두 정가 대비 <strong>50만 원</strong>을 덜어낸 오픈이벤트가로 안내드립니다.</p>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <!-- 01 -->
+        <article class="card card--hero rv">
+          <div class="card-top">
+            <span class="card-no">01 · HANOK DOL</span>
+            <span class="tag">오픈이벤트</span>
+          </div>
+          <h3>한옥 돌사진</h3>
+          <p class="sub">한옥에서 담는 돌의 첫 장면 · 촬영 80분</p>
+          <div class="price">
+            <span class="now">179<small>만 원</small></span>
+            <span class="was">정가 229만 원</span>
+            <span class="off">−50만 원</span>
+          </div>
+          <ul class="specs">
+            <li>촬영 <b>80분</b> · 석천재 독채 스튜디오</li>
+            <li>한복 <b>3벌</b> 대여</li>
+            <li>원본 <b>400장 이상</b> 전체 전달</li>
+            <li>후기 작성 시 <b>수정본 5컷</b></li>
+            <li>12×9 <b>20P 앨범</b> (에스프리 포르테 · UHD 슬림)</li>
+            <li>14×14 아트 UHD <b>3점</b> (유광 · 무광 · 메탈)</li>
+          </ul>
+          <div class="card-foot">
+            <a href="#contact" class="btn btn-solid" style="width:100%">상담 · 예약 문의 <span class="arw">→</span></a>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="card rv">
+          <div class="card-top">
+            <span class="card-no">02 · DOL + 100DAYS</span>
+            <span class="tag tag--outline">오픈이벤트</span>
+          </div>
+          <h3>한옥 + 백일 패키지</h3>
+          <p class="sub">스튜디오 백일 2테마 + 한옥 돌촬영을 한 번에</p>
+          <div class="price">
+            <span class="now">239<small>만 원</small></span>
+            <span class="was">정가 289만 원</span>
+            <span class="off">−50만 원</span>
+          </div>
+          <ul class="specs">
+            <li><b>스튜디오</b> 백일 2테마 + 백일상</li>
+            <li>한옥 <b>돌촬영</b> + 전통 돌상</li>
+            <li>12×9 <b>24P 앨범</b></li>
+            <li>14×14 아트 UHD <b>3점</b></li>
+            <li>20×30 아트 UHD <b>1점</b> 추가</li>
+          </ul>
+          <div class="card-foot">
+            <a href="#contact" class="btn btn-line" style="width:100%">상담 · 예약 문의 <span class="arw">→</span></a>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="card card--wide rv">
+          <div class="card-top">
+            <span class="card-no">03 · ALL-IN-ONE</span>
+            <span class="tag tag--outline">오픈이벤트</span>
+          </div>
+          <h3>올인원 패키지 <span style="font-size:.72em; color:var(--ink-3); font-family:var(--sans)">돌잔치 스냅 포함</span></h3>
+          <p class="sub">백일부터 돌잔치 당일 스냅까지 한 번에</p>
+          <div class="price">
+            <span class="now">299<small>만 원</small> <span style="font-size:.52em; color:var(--ink-3)">평일</span></span>
+            <span class="now" style="font-size:clamp(20px,2.6vw,23px)">319<small>만 원</small> <span style="font-size:.52em; color:var(--ink-3)">주말</span></span>
+            <span class="was">정가 349 · 369만 원</span>
+          </div>
+          <p class="weekend" style="margin-bottom:18px">주말은 토·일 진행 기준입니다.</p>
+          <ul class="specs" style="border-top:1px solid var(--line-2)">
+            <li>백일 <b>2테마 + 백일상</b></li>
+            <li>한옥 돌사진 + <b>전통 돌상</b></li>
+            <li><b>돌잔치 행사 스냅촬영</b> 포함</li>
+            <li>12×9 <b>24P 앨범</b> · 아트 UHD <b>4점</b></li>
+            <li>식사 <b>20인</b> 기준 · 최소 보증 <b>16인</b> (식사 비용 별도)</li>
+          </ul>
+          <div class="card-foot">
+            <a href="#contact" class="btn btn-solid" style="width:100%">상담 · 예약 문의 <span class="arw">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- comparison -->
+      <div class="cmp-wrap rv">
+        <div class="cmp-title">
+          <h3>한눈에 보는 패키지 비교</h3>
+          <p>모든 금액은 오픈이벤트가 기준입니다.</p>
+        </div>
+        <div class="cmp-scroll">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th scope="col" style="text-align:left">구성</th>
+                <th scope="col">01 한옥 돌사진<small>179만 원</small></th>
+                <th scope="col">02 한옥 + 백일<small>239만 원</small></th>
+                <th scope="col">03 올인원<small>평일 299 · 주말 319</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">한옥 단독 촬영</th><td class="y">80분</td><td class="y">포함</td><td class="y">포함</td></tr>
+              <tr><th scope="row">한복 대여</th><td class="y">3벌</td><td>상담 시 안내</td><td>상담 시 안내</td></tr>
+              <tr><th scope="row">전통 돌상</th><td class="n">—</td><td class="y">포함</td><td class="y">포함</td></tr>
+              <tr><th scope="row">백일 2테마 + 백일상</th><td class="n">—</td><td class="y">포함</td><td class="y">포함</td></tr>
+              <tr><th scope="row">돌잔치 행사 스냅</th><td class="n">—</td><td class="n">—</td><td class="y">포함</td></tr>
+              <tr><th scope="row">앨범</th><td>12×9 20P</td><td>12×9 24P</td><td>12×9 24P</td></tr>
+              <tr><th scope="row">아트 UHD</th><td>14×14 3점</td><td>14×14 3점<br>+ 20×30 1점</td><td>4점</td></tr>
+              <tr><th scope="row">정가</th><td class="n">229만 원</td><td class="n">289만 원</td><td class="n">349 · 369만 원</td></tr>
+              <tr><th scope="row">오픈이벤트</th><td class="pr">179만 원</td><td class="pr">239만 원</td><td class="pr">299 · 319만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cater">
+          <div>
+            <h4>돌잔치 식사 <span style="font-family:var(--sans); font-size:11px; color:var(--ink-3); font-weight:400">03 패키지 · 별도</span></h4>
+            <p><span class="amount">BASIC <b>1인 65,000원</b></span><br><span class="amount">PREMIUM <b>1인 85,000원</b></span><br>기준 20인 · 최소 보증 16인</p>
+          </div>
+          <div>
+            <h4>식사 비용 안내</h4>
+            <p>식사는 패키지 금액에 포함되지 않는 별도 비용입니다. 인원과 메뉴는 상담 시 확정하며, 최소 보증 인원 16인 기준으로 견적을 안내드립니다.</p>
+          </div>
+        </div>
+        <p class="gal-note">정가는 상담 시 안내드리는 기준 금액이며, 오픈이벤트가는 기간 한정으로 운영됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="sec" id="guide">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">四</span>
+        <div class="grow">
+          <p class="eyebrow"><span class="dot"></span>Reservation Guide</p>
+          <h2 class="display">예약에서 수령까지</h2>
+          <p class="lead">아이의 컨디션을 가장 먼저 생각한 네 단계로 진행합니다.</p>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <ol class="tl rv">
+          <li>
+            <span class="num">一</span>
+            <span class="when">STEP 01</span>
+            <h4>상담 &amp; 예약</h4>
+            <p>인스타그램 DM이나 예약 문의로 희망 날짜와 상품을 정합니다. 일정은 예약금 입금 순서로 확정됩니다.<br>
+            <span style="color:var(--ink-3)">돌잔치에 앨범을 쓰신다면 생후 10개월 전후 촬영을 권해 드립니다.</span></p>
+          </li>
+          <li>
+            <span class="num">二</span>
+            <span class="when">STEP 02</span>
+            <h4>촬영 준비</h4>
+            <p>한복 사이즈와 촬영 컨셉을 미리 조율합니다. 아이의 평소 낮잠·수유 시간을 알려주시면 촬영 순서에 반영합니다.</p>
+          </li>
+          <li>
+            <span class="num">三</span>
+            <span class="when">STEP 03</span>
+            <h4>촬영 당일</h4>
+            <p>석천재 독채 스튜디오에서 진행되는 단독 촬영 80분. 아이가 낯가리면 가족 촬영을 먼저 진행하고, 컨디션에 맞춰 순서를 바꿉니다.</p>
+          </li>
+          <li>
+            <span class="num">四</span>
+            <span class="when">STEP 04</span>
+            <h4>셀렉 &amp; 수령</h4>
+            <p>원본을 확인하고 앨범에 담을 컷을 고르시면, 앨범과 아트 UHD를 제작해 순차적으로 전달해 드립니다. 제작 기간은 예약 시 안내드립니다.</p>
+          </li>
+        </ol>
+
+        <div class="care rv">
+          <div class="care-item">
+            <h4><i>BABY</i>낯가림이 있다면, 가족 촬영부터</h4>
+            <p>아이가 공간과 사람에 익숙해질 시간을 먼저 드립니다. 가족이 함께 찍으며 웃는 얼굴이 나오면, 그다음에 아이 혼자 찍는 컷과 한복 촬영으로 넘어갑니다.</p>
+          </div>
+          <div class="care-item">
+            <h4><i>PRIVATE</i>독채 스튜디오라 서두르지 않습니다</h4>
+            <p>촬영 시간에는 다른 팀이 들어오지 않습니다. 수유, 낮잠, 기저귀 갈이로 잠시 멈춰도 일정이 밀리지 않습니다.</p>
+          </div>
+          <div class="care-item">
+            <h4><i>80MIN</i>아이의 속도에 맞춘 80분</h4>
+            <p>울거나 졸리면 쉬었다가 다시 시작합니다. 대문·툇마루·복도를 오가며 아이가 편한 장면을 먼저 담습니다.</p>
+          </div>
+          <div class="care-item">
+            <h4><i>FAMILY</i>가족과 형제도 함께</h4>
+            <p>촬영 안에서 가족 컷을 함께 담습니다. 형제가 있다면 미리 알려주시면 동선과 순서를 맞춰 준비합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="prep rv">
+        <p class="prep-t">촬영 전, 이렇게 준비해 주세요</p>
+        <ul>
+          <li><b>여분 기저귀 · 물티슈</b>80분 촬영 중 한 번은 갈아입힐 수 있게</li>
+          <li><b>우유 · 분유 · 젖병</b>중간에 수유 시간을 넣어 드립니다</li>
+          <li><b>아이 장난감 하나</b>낯가림을 풀어 줄 익숙한 장난감</li>
+          <li><b>가족 촬영복</b>가족 컷을 함께 찍으실 때의 옷</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="lattice" aria-hidden="true"></div>
+
+  <!-- ================= FAQ ================= -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">五</span>
+        <div class="grow">
+          <p class="eyebrow"><span class="dot"></span>FAQ</p>
+          <h2 class="display">자주 묻는 질문</h2>
+        </div>
+      </div>
+
+      <div class="faq rv">
+        <details open>
+          <summary><span class="q">問</span>아이가 낯가림이 심한데 촬영이 가능할까요?<span class="ico" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>가능합니다. 낯가림이 있는 아이는 <em>가족 촬영을 먼저</em> 진행하며 공간과 사람에 익숙해지는 시간을 갖습니다.</p>
+            <p>단독 한옥 독채 스튜디오라 기다려 줄 수 있고, 재우고 깨워 다시 찍는 것도 가능합니다. 촬영 전 아이의 평소 패턴을 알려주시면 순서를 미리 맞춰 둡니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="q">問</span>가족이나 형제도 함께 찍을 수 있나요?<span class="ico" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>네, 촬영 안에서 가족 컷을 함께 담습니다. 형제가 있다면 예약 시 알려주세요. 동선과 촬영 순서를 미리 준비합니다.</p>
+            <!-- [확인필요] 가족·형제 포함 인원 기준과 추가 비용 여부 -->
+          </div>
+        </details>
+        <details>
+          <summary><span class="q">問</span>주차는 어떻게 하나요?<span class="ico" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>촬영은 석천재 한옥체험관의 단독 한옥 독채 스튜디오에서 진행됩니다. 주차 위치와 주차 가능 대수는 예약 확정 시 함께 안내드립니다.</p>
+            <!-- [확인필요] 석천재 주차 위치·가능 대수 (현장 확인 후 확정 문구로 교체) -->
+          </div>
+        </details>
+        <details>
+          <summary><span class="q">問</span>비나 눈이 오는 날에도 촬영하나요?<span class="ico" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>대문과 마당 컷은 날씨의 영향을 받습니다. 비나 눈이 오면 <em>마루와 툇마루 중심</em>으로 촬영을 진행하고, 눈이 오는 날은 그것대로 겨울 한옥의 장면으로 담습니다.</p>
+            <p>일정 변경이 필요하다고 판단되면 촬영 전 상담으로 조율합니다.</p>
+            <!-- [확인필요] 우천 시 일정 변경·순연 기준 -->
+          </div>
+        </details>
+        <details>
+          <summary><span class="q">問</span>원본과 수정본은 어떻게 받나요?<span class="ico" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>원본은 <em>400장 이상</em>을 전체 전달해 드립니다. 수정본은 후기를 작성해 주시면 <em>5컷</em>을 추가로 보정해 드립니다.</p>
+            <p>앨범에 들어가는 컷은 셀렉 후 보정하여 제작합니다.</p>
+            <!-- [확인필요] 앨범 수록 컷 보정 범위·전달 방식 -->
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="sec-num">六</span>
+        <div class="grow">
+          <p class="eyebrow"><span class="dot"></span>Visit &amp; Reservation</p>
+          <h2 class="display">오시는 길 · 예약 상담</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info rv">
+          <dl>
+            <div>
+              <dt>Studio</dt>
+              <dd>하남 석천재 한옥체험관<br><small>경기도 하남시 윗배알미길 138 (배알미동)</small></dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>@hanokyeon_studio<small>촬영 문의 · 예약 접수</small></dd>
+            </div>
+            <div>
+              <dt>Reservation</dt>
+              <dd>인스타그램 DM 또는 아래 문의 양식<small>전화·카카오톡 채널은 준비 중입니다.</small></dd>
+            </div>
+          </dl>
+
+          <div class="channels">
+            <a class="ch" href="https://www.instagram.com/hanokyeon_studio/" target="_blank" rel="noopener">
+              <span class="ic" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span><b>인스타그램 DM</b><span>@hanokyeon_studio</span></span>
+              <span class="go">→</span>
+            </a>
+            <a class="ch" href="https://map.naver.com/p/search/%EC%84%9D%EC%B2%9C%EC%9E%AC%20%ED%95%9C%EC%98%A5%EC%B2%B4%ED%97%98%EA%B4%80" target="_blank" rel="noopener">
+              <span class="ic" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              </span>
+              <span><b>네이버 지도에서 보기</b><span>경기도 하남시 윗배알미길 138</span></span>
+              <span class="go">→</span>
+            </a>
+            <div class="ch is-soon">
+              <span class="ic" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h2c.7 0 1.3.5 1.5 1.2l.7 2.8c.1.6-.1 1.2-.6 1.5l-1.2.8a12 12 0 0 0 5.3 5.3l.8-1.2c.3-.5.9-.7 1.5-.6l2.8.7c.7.2 1.2.8 1.2 1.5v2c0 .8-.7 1.5-1.5 1.5C10.9 19.5 4 12.6 4 5.5Z"/></svg>
+              </span>
+              <span><b>전화 상담</b><span>번호 준비 중</span></span>
+              <span class="go">COMING SOON</span>
+            </div>
+            <div class="ch is-soon">
+              <span class="ic" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1.1 0-2.2-.2-3.2-.5L4 20l1.4-3.3A7 7 0 0 1 3 11.5C3 7.4 7 4 12 4s9 3.4 9 7.5Z"/></svg>
+              </span>
+              <span><b>카카오톡 채널</b><span>채널 개설 준비 중</span></span>
+              <span class="go">COMING SOON</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form rv" id="inquiry">
+          <h3>예약 문의 남기기</h3>
+          <p class="hint">아래 내용을 적으시면 인스타그램 DM으로 보낼 수 있게 정리해 드립니다.</p>
+          <form id="inqForm" novalidate>
+            <div class="two">
+              <div class="fld">
+                <label for="f-name">보호자 성함</label>
+                <input id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name">
+              </div>
+              <div class="fld">
+                <label for="f-tel">연락처</label>
+                <input id="f-tel" name="tel" type="tel" placeholder="010-0000-0000" autocomplete="tel">
+              </div>
+            </div>
+            <div class="two">
+              <div class="fld">
+                <label for="f-pkg">관심 상품</label>
+                <select id="f-pkg" name="pkg">
+                  <option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option>
+                  <option value="01 한옥 돌사진 (179만 원)">01 한옥 돌사진 · 179만 원</option>
+                  <option value="02 한옥 + 백일 패키지 (239만 원)">02 한옥 + 백일 패키지 · 239만 원</option>
+                  <option value="03 올인원 (평일 299 / 주말 319만 원)">03 올인원 · 평일 299 / 주말 319만 원</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label for="f-date">희망 촬영일</label>
+                <input id="f-date" name="date" type="text" placeholder="2027년 3월 중순" inputmode="text">
+              </div>
+            </div>
+            <div class="fld">
+              <label for="f-msg">문의 내용</label>
+              <textarea id="f-msg" name="msg" placeholder="아이 개월 수, 형제 여부, 궁금한 점을 적어 주세요."></textarea>
+            </div>
+            <button type="submit" class="btn btn-solid">문의 내용 정리하기 <span class="arw">→</span></button>
+            <p class="form-note">작성하신 내용은 서버로 전송되지 않습니다. 정리된 문구를 복사해 인스타그램 DM으로 보내 주세요.</p>
+          </form>
+
+          <div class="result" id="result" hidden>
+            <pre id="resultText"></pre>
+            <div class="row">
+              <button type="button" class="mini-btn" id="copyBtn">문구 복사</button>
+              <a class="mini-btn" href="https://www.instagram.com/hanokyeon_studio/" target="_blank" rel="noopener">인스타그램 열기</a>
+            </div>
+            <p class="form-note" style="margin:12px 0 0">휴대폰에서는 위 문구를 길게 눌러 선택한 뒤 복사해, 인스타그램 DM에 붙여넣어 주세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="logo-full.png" alt="한옥연 스튜디오">
+        <p>자연과 한옥의 품격, 아이의 첫 번째 인연.<br>단독 한옥 독채 스튜디오 한옥연 · 하남 석천재 한옥체험관</p>
+      </div>
+      <div>
+        <div class="foot-links">
+          <a href="#story">한옥연</a>
+          <a href="#gallery">화보</a>
+          <a href="#pricing">상품·가격</a>
+          <a href="#guide">예약 안내</a>
+          <a href="#faq">자주 묻는 질문</a>
+          <a href="https://www.instagram.com/hanokyeon_studio/" target="_blank" rel="noopener">인스타그램</a>
+        </div>
+        <div class="foot-bottom" style="border:0; padding-top:16px; margin-top:16px">
+          <span>경기도 하남시 윗배알미길 138 (배알미동) 석천재 한옥체험관</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 한옥연 스튜디오</span>
+      <span>HANOK YEON STUDIO · 하남 석천재</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-cta">
+  <a href="#contact" class="btn btn-solid">예약 문의하기 <span class="arw">→</span></a>
+</div>
+
+<div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="화보 크게 보기">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="다음 사진">›</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+  var body = document.body;
+
+  /* ---------- topbar state ---------- */
+  var topbar = document.getElementById('topbar');
+  function onScroll(){
+    if (window.scrollY > 40) topbar.classList.add('is-solid');
+    else topbar.classList.remove('is-solid');
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var sheet = document.getElementById('menuSheet');
+  function closeMenu(){
+    body.classList.remove('menu-open');
+    menuBtn.setAttribute('aria-expanded','false');
+    sheet.setAttribute('aria-hidden','true');
+  }
+  menuBtn.addEventListener('click', function(){
+    var open = body.classList.toggle('menu-open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    sheet.setAttribute('aria-hidden', open ? 'false' : 'true');
+  });
+  sheet.addEventListener('click', function(e){
+    if (e.target.closest('a')) closeMenu();
+  }, true);
+
+  /* ---------- reveal on scroll ---------- */
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+    items.forEach(function(el, i){
+      el.style.transitionDelay = Math.min(i % 6, 4) * 60 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- active nav ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && sections.length){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function(a){
+          a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id);
+        });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ navIo.observe(s); });
+  }
+
+  /* ---------- lightbox ---------- */
+  var figs = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid figure'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var idx = 0;
+
+  function show(i){
+    idx = (i + figs.length) % figs.length;
+    var f = figs[idx];
+    lbImg.src = f.getAttribute('data-src');
+    lbImg.alt = f.querySelector('img').alt;
+    lbCap.textContent = f.getAttribute('data-cap') + ' · ' + (idx+1) + ' / ' + figs.length;
+  }
+  function openLb(i){
+    show(i);
+    lb.hidden = false;
+    body.style.overflow = 'hidden';
+    document.getElementById('lbClose').focus();
+  }
+  function closeLb(){
+    lb.hidden = true;
+    body.style.overflow = '';
+  }
+  figs.forEach(function(f, i){
+    f.addEventListener('click', function(){ openLb(i); });
+    f.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx+1); }
+  });
+
+  /* ---------- inquiry composer ---------- */
+  var form = document.getElementById('inqForm');
+  var result = document.getElementById('result');
+  var resultText = document.getElementById('resultText');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = (document.getElementById('f-name').value || '').trim();
+    var tel  = (document.getElementById('f-tel').value || '').trim();
+    var pkg  = document.getElementById('f-pkg').value;
+    var date = (document.getElementById('f-date').value || '').trim();
+    var msg  = (document.getElementById('f-msg').value || '').trim();
+
+    var lines = ['한옥연 스튜디오 예약 문의'];
+    lines.push('· 성함: ' + (name || '—'));
+    lines.push('· 연락처: ' + (tel || '—'));
+    lines.push('· 상품: ' + pkg);
+    lines.push('· 희망 촬영일: ' + (date || '미정'));
+    if (msg) { lines.push('· 문의: ' + msg); }
+
+    resultText.textContent = lines.join('\n');
+    result.hidden = false;
+    var copyBtn = document.getElementById('copyBtn');
+    copyBtn.textContent = '문구 복사';
+    copyBtn.classList.remove('done');
+    result.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  /* copy: no clipboard API here — select the text and use the old command, else tell them to press and hold */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var btn = this;
+    var ta = document.createElement('textarea');
+    ta.value = resultText.textContent;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(err){ ok = false; }
+    document.body.removeChild(ta);
+    btn.classList.add('done');
+    btn.textContent = ok ? '복사되었습니다 ✓' : '문구를 길게 눌러 복사해 주세요';
+    setTimeout(function(){ btn.textContent = '문구 복사'; btn.classList.remove('done'); }, 2600);
+  });
+
+  /* ---------- smooth anchor offset for fixed header ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var t = document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      var y = t.getBoundingClientRect().top + window.scrollY - (window.innerWidth > 899 ? 62 : 54);
+      window.scrollTo({top: Math.max(0, y), behavior:'smooth'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
