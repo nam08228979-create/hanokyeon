@@ -319,18 +319,11 @@ body.menu-open .menu-sheet{opacity:1; visibility:visible; transform:none}
 .card--hero{background:var(--paper); border:1px solid var(--brass); box-shadow:var(--shadow)}
 .card-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px}
 .card-no{font-family:var(--serif); font-size:11.5px; letter-spacing:.22em; color:var(--brass-2)}
-.tag{
-  font-size:9.5px; letter-spacing:.18em; padding:5px 10px; border-radius:0;
-  background:transparent; border:1px solid var(--line); color:var(--brass-2); font-weight:600;
-}
-.tag--outline{background:transparent; border:1px solid var(--line); color:var(--brass-2)}
 .card h3{font-family:var(--serif); font-size:clamp(20px,2.4vw,23px); margin:0 0 6px; font-weight:600; line-height:1.45}
 .card .sub{font-size:12.5px; color:var(--ink-3); margin:0 0 22px; line-height:1.7}
 .price{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px}
 .price .now{font-family:var(--serif); font-size:clamp(27px,4vw,33px); font-weight:600; letter-spacing:-.01em; color:var(--ink)}
 .price .now small{font-size:.5em; font-weight:500; margin-left:3px}
-.price .was{font-size:12.5px; color:var(--ink-3); text-decoration:line-through; text-decoration-thickness:1px}
-.price .off{font-size:10.5px; letter-spacing:.1em; color:var(--brass-2); font-weight:700}
 .weekend{font-size:12px; color:var(--ink-2); margin:2px 0 18px}
 .specs{list-style:none; margin:0; padding:18px 0 0; border-top:1px solid var(--line-2); display:grid; gap:9px}
 .specs li{position:relative; padding-left:15px; font-size:13.3px; line-height:1.65; color:var(--ink-2)}
@@ -601,13 +594,13 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
         아이의 첫 돌을 가장 한국적인 장면으로 담습니다.
       </p>
       <div class="hero-acts">
-        <a href="#pricing" class="btn btn-solid">오픈이벤트 가격 보기 <span class="arw">→</span></a>
+        <a href="#pricing" class="btn btn-solid">상품·가격 보기 <span class="arw">→</span></a>
         <a href="#gallery" class="btn btn-ghost-on-dark">한옥 화보 보기</a>
       </div>
       <div class="hero-meta">
         <span>SPACE<b>하남 한옥 독채 스튜디오</b></span>
         <span>SESSION<b>단독 촬영 90분</b></span>
-        <span>OPEN EVENT<b>정가 대비 50만 원</b></span>
+        <span>PACKAGE<b>한옥 돌 · 백일 · 올인원</b></span>
       </div>
     </div>
     <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
@@ -721,9 +714,9 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
       <div class="sec-head rv">
         <span class="sec-num">三</span>
         <div class="grow">
-          <p class="eyebrow"><span class="dot"></span>Package &amp; Open Event</p>
-          <h2 class="display">상품과 오픈이벤트</h2>
-          <p class="lead">모든 패키지는 단독 한옥 독채 스튜디오 한옥연에서 진행됩니다. 01~03 패키지 모두 정가 대비 <strong>50만 원</strong>을 덜어낸 오픈이벤트가로 안내드립니다.</p>
+          <p class="eyebrow"><span class="dot"></span>Package &amp; Price</p>
+          <h2 class="display">상품과 가격</h2>
+          <p class="lead">모든 패키지는 단독 한옥 독채 스튜디오 한옥연에서 진행됩니다. 01~03 패키지의 가격은 아래 안내된 금액이 기준입니다.</p>
         </div>
       </div>
 
@@ -732,14 +725,11 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
         <article class="card card--hero rv">
           <div class="card-top">
             <span class="card-no">01 · HANOK DOL</span>
-            <span class="tag">오픈이벤트</span>
           </div>
           <h3>한옥 돌사진</h3>
           <p class="sub">한옥에서 담는 돌의 첫 장면 · 촬영 90분</p>
           <div class="price">
-            <span class="now">179<small>만 원</small></span>
-            <span class="was">정가 229만 원</span>
-            <span class="off">−50만 원</span>
+            <span class="now">229<small>만 원</small></span>
           </div>
           <ul class="specs">
             <li>촬영 <b>90분</b> · 한옥 독채 스튜디오</li>
@@ -758,14 +748,11 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
         <article class="card rv">
           <div class="card-top">
             <span class="card-no">02 · DOL + 100DAYS</span>
-            <span class="tag tag--outline">오픈이벤트</span>
           </div>
           <h3>한옥 + 백일 패키지</h3>
           <p class="sub">스튜디오 백일 2테마 + 한옥 돌촬영을 한 번에</p>
           <div class="price">
-            <span class="now">239<small>만 원</small></span>
-            <span class="was">정가 289만 원</span>
-            <span class="off">−50만 원</span>
+            <span class="now">289<small>만 원</small></span>
           </div>
           <ul class="specs">
             <li><b>스튜디오</b> 백일 2테마 + 백일상</li>
@@ -783,14 +770,12 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
         <article class="card card--wide rv">
           <div class="card-top">
             <span class="card-no">03 · ALL-IN-ONE</span>
-            <span class="tag tag--outline">오픈이벤트</span>
           </div>
           <h3>올인원 패키지 <span style="font-size:.72em; color:var(--ink-3); font-family:var(--sans)">돌잔치 스냅 포함</span></h3>
           <p class="sub">백일부터 돌잔치 당일 스냅까지 한 번에</p>
           <div class="price">
-            <span class="now">299<small>만 원</small> <span style="font-size:.52em; color:var(--ink-3)">평일</span></span>
-            <span class="now" style="font-size:clamp(20px,2.6vw,23px)">319<small>만 원</small> <span style="font-size:.52em; color:var(--ink-3)">주말</span></span>
-            <span class="was">정가 349 · 369만 원</span>
+            <span class="now">349<small>만 원</small> <span style="font-size:.52em; color:var(--ink-3)">평일</span></span>
+            <span class="now" style="font-size:clamp(20px,2.6vw,23px)">369<small>만 원</small> <span style="font-size:.52em; color:var(--ink-3)">주말</span></span>
           </div>
           <p class="weekend" style="margin-bottom:18px">주말은 토·일 진행 기준입니다.</p>
           <ul class="specs" style="border-top:1px solid var(--line-2)">
@@ -810,16 +795,16 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
       <div class="cmp-wrap rv">
         <div class="cmp-title">
           <h3>한눈에 보는 패키지 비교</h3>
-          <p>모든 금액은 오픈이벤트가 기준입니다.</p>
+          <p>아래 금액은 패키지별 기준 가격입니다.</p>
         </div>
         <div class="cmp-scroll">
           <table class="cmp">
             <thead>
               <tr>
                 <th scope="col" style="text-align:left">구성</th>
-                <th scope="col">01 한옥 돌사진<small>179만 원</small></th>
-                <th scope="col">02 한옥 + 백일<small>239만 원</small></th>
-                <th scope="col">03 올인원<small>평일 299 · 주말 319</small></th>
+                <th scope="col">01 한옥 돌사진<small>229만 원</small></th>
+                <th scope="col">02 한옥 + 백일<small>289만 원</small></th>
+                <th scope="col">03 올인원<small>평일 349 · 주말 369</small></th>
               </tr>
             </thead>
             <tbody>
@@ -830,8 +815,7 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
               <tr><th scope="row">돌잔치 행사 스냅</th><td class="n">—</td><td class="n">—</td><td class="y">포함</td></tr>
               <tr><th scope="row">앨범</th><td>12×9 20P</td><td>12×9 24P</td><td>12×9 24P</td></tr>
               <tr><th scope="row">아트 UHD</th><td>14×14 3점</td><td>14×14 3점<br>+ 20×30 1점</td><td>4점</td></tr>
-              <tr><th scope="row">정가</th><td class="n">229만 원</td><td class="n">289만 원</td><td class="n">349 · 369만 원</td></tr>
-              <tr><th scope="row">오픈이벤트</th><td class="pr">179만 원</td><td class="pr">239만 원</td><td class="pr">299 · 319만 원</td></tr>
+              <tr><th scope="row">가격</th><td class="pr">229만 원</td><td class="pr">289만 원</td><td class="pr">349 · 369만 원</td></tr>
             </tbody>
           </table>
         </div>
@@ -846,7 +830,7 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
             <p>식사는 패키지 금액에 포함되지 않는 별도 비용입니다. 인원과 메뉴는 상담 시 확정하며, 최소 보증 인원 16인 기준으로 견적을 안내드립니다.</p>
           </div>
         </div>
-        <p class="gal-note">정가는 상담 시 안내드리는 기준 금액이며, 오픈이벤트가는 기간 한정으로 운영됩니다.</p>
+        <p class="gal-note">표기된 금액은 패키지 기준 가격이며, 세부 일정과 구성은 상담 시 안내해 드립니다.</p>
       </div>
     </div>
   </section>
@@ -1046,9 +1030,9 @@ html:not(.js) .rv{opacity:1; transform:none; transition:none}
                 <label for="f-pkg">관심 상품</label>
                 <select id="f-pkg" name="pkg">
                   <option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option>
-                  <option value="01 한옥 돌사진 (179만 원)">01 한옥 돌사진 · 179만 원</option>
-                  <option value="02 한옥 + 백일 패키지 (239만 원)">02 한옥 + 백일 패키지 · 239만 원</option>
-                  <option value="03 올인원 (평일 299 / 주말 319만 원)">03 올인원 · 평일 299 / 주말 319만 원</option>
+                  <option value="01 한옥 돌사진 (229만 원)">01 한옥 돌사진 · 229만 원</option>
+                  <option value="02 한옥 + 백일 패키지 (289만 원)">02 한옥 + 백일 패키지 · 289만 원</option>
+                  <option value="03 올인원 (평일 349 / 주말 369만 원)">03 올인원 · 평일 349 / 주말 369만 원</option>
                 </select>
               </div>
               <div class="fld">
